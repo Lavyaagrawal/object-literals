@@ -1,33 +1,15 @@
-//array of objects
-// const blogs = [
-//   { title: "why mac & chhese rules", likes: 30 },
-//   { title: "10 things to make with marmite", likes: 50 },
-// ];
-let user = {
-  name: "crystal",
-  age: 30,
-  email: "lavyaagrawal123@gmail.com",
-  blogs: [
-    { title: "why mac & chhese rules", likes: 30 },
-    { title: "10 things to make with marmite", likes: 50 }
-  ],
-  //lets add method
-  login: function () {
-    console.log("the user logged in");
-  },
-  logout() {
-    console.log("user logged out");
-  },
-  logBlogs() {
-    //this keyword is used to access
-    //console.log(this.blogs)
-    console.log("this user has wriiten the folowing blogs:");
-    this.blogs.forEach((blog) => {
-      console.log(blog.title,blog.likes);
-    });
-  },
-};
-user.login();
-user.logout();
-user.logBlogs();
+//Math object
 
+console.log(Math);
+console.log(Math.PI);
+
+const area=7.7;
+console.log(Math.round(area));
+console.log(Math.floor(area));
+console.log(Math.ceil(area));
+console.log(Math.trunc(area));//take away decimal and leave the integer
+// random numbers
+
+const random=Math.random()
+console.log(random)
+console.log(Math.round(random *3))//to get random betwwen 1 2 3
