@@ -1,33 +1,20 @@
-//map function
-const arr=[5,1,3,2,6]
-//Double-[10,2,6,4,12]
-
-//Triple-[15,3,9,6,18]
-
-//Binary-['101','1','11','10','110']
-
-function double(x){
-    return x*2;
+//filter function
+//it keeps the value only when the function return true
+const arr = [5, 1, 3, 2, 6];
+//filter odd values
+function isOdd(x) {
+  return x % 2;
 }
-
-function triple(x){
-    return x*3
-}
-
-function binary(x){
-    return x.toString(2);
-}
-const output=arr.map(double);
-const output1 = arr.map(triple);
-const output2=arr.map(binary);
-console.log(output)
-console.log(output1);
-console.log(output2);
-//another way to wrie 
-const output3=arr.map(function square(x){
-    return x*x;
+const output = arr.filter(isOdd);
+console.log(output);
+//filter even values
+const outputeven = arr.filter((x)=> {
+    return x%2==0;
 });
-console.log(output3)
-//another way
-const output4=arr.map((x)=>x.toString(2));
-console.log(output4)
+console.log(outputeven);
+//values gretaer than 4
+
+const outputgreater = arr.filter(function isgreaterthanfour(x) {
+  return x > 4;
+});
+console.log(outputgreater);
