@@ -1,42 +1,31 @@
-//reduce
-const arr = [5, 1, 3, 2, 6];
+const users = [
+  { firstName: "akshay", lastName: "saini", age: 26 },
+  { firstName: "donald", lastName: "trump", age: 75 },
+  { firstName: "akshita", lastName: "sai", age: 66 },
+  { firstName: "akash", lastName: "nalni", age: 26 },
+];
 
-
-//sum function in traditonal way
-function findSum(arr){
-    let sum=0;
-    for(let i=0;i<arr.length;i++){
-        sum=sum + arr[i]
-
-    }
-    return sum;
-}
-console.log(findSum(arr));
-//reduce fuction for sum
-//acc keeping the sum and curr is iterating through array in reduce function
-const output= arr.reduce(function(acc,curr){
-acc=acc+curr;
-return acc
-},0)
+//find list of full name 
+//['akshay saini','donald trump',........]
+//map
+const output =users.map(x=>x.firstName +" "+x.lastName);
 console.log(output)
 
-//max in traditional way
-function FindMax(arr){
-    let max=0;
-    for(let i=0;i<arr.length;i++){
-        if(arr[i]>max){
-            max=arr[i];
-        }
-    }
-    return max;
+//acc={ 26: 2,75: 1, 50:1} n.o of people with same age
+
+//use reduce 
+const output1=users.reduce(function(acc,curr){
+if(acc[curr.age]){
+acc[curr.age]=++acc[curr.age];
 }
-console.log(FindMax(arr));
-//reduce funtion to find max
-//the zero is the initial value of max
-const output1 =arr.reduce(function(max,curr){
-if(curr>max){
-    max=curr;
+else{
+    acc[curr.age]=1
 }
-return max;
-},0);
-console.log(output1);
+return acc;
+},{})
+console.log(output1)
+
+//filter
+//first name of all the people whose age is below 30
+const output2=users.filter((x)=>x.age<30).map((x)=>x.firstName)
+console.log(output2);
